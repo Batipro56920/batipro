@@ -343,11 +343,13 @@ export default function TerrainFeedbacksPage({
 
   async function startProcessing(row: TerrainFeedbackRow) {
     const draft = drafts[row.id];
-    const assignedTo = draft?.assigned_to || row.assigned_to || null;
-    const assignedToName =
-      draft?.assigned_to_name ||
-      row.assigned_to_name ||
-      (assignedTo ? responsibleNameById.get(assignedTo) ?? null : null);
+    const assignedTo = draft ? draft.assigned_to || null : row.assigned_to;
+    const assignedToName = assignedTo
+      ? draft?.assigned_to_name ||
+        responsibleNameById.get(assignedTo) ||
+        (assignedTo === row.assigned_to ? row.assigned_to_name : null) ||
+        null
+      : null;
     const nextDraft: DraftState = {
       status: "en_cours",
       assigned_to: assignedTo ?? "",
@@ -962,4 +964,5 @@ export default function TerrainFeedbacksPage({
     </div>
   );
 }
+
 
