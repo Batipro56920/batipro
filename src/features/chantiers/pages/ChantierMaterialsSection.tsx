@@ -313,8 +313,11 @@ export default function ChantierMaterialsSection({ chantierId }: { chantierId: s
           kind: "fourniture",
           quantity: line.quantity,
           unit: toDocumentUnit(line.unit),
-          unitPriceHt:
-            line.unitCostHt !== null && line.quantity > 0 ? Math.round((line.unitCostHt / line.quantity) * 100) / 100 : 0,
+          unitPriceHt: line.unitCostHt === null
+            ? 0
+            : line.source === "manual"
+              ? line.unitCostHt
+              : line.quantity > 0 ? Math.round((line.unitCostHt / line.quantity) * 100) / 100 : 0,
           vatRate: 20,
         }));
         const section: DocumentSectionNode = {
