@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { AlertTriangle } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
+import { Button } from "../components/ui/button";
 import { listChantiers, type ChantierRow } from "../services/chantiers.service";
 import { getCurrentUserProfile } from "../services/currentUserProfile.service";
 import { listDashboardAlerts, type DashboardAlertRow } from "../services/dashboardAlerts.service";
@@ -69,6 +71,8 @@ export default function DashboardPage() {
   const [alerts, setAlerts] = useState<DashboardAlertRow[]>([]);
   const [userName, setUserName] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   const viewParam = searchParams.get("view");
   const activeFilter = filterFromQuery(searchParams.get("filter"), viewParam);
@@ -97,6 +101,8 @@ export default function DashboardPage() {
     let alive = true;
 
     async function load() {
+      setLoading(true);
+      setLoadError(false);
       try {
         const chantiersResult = await listChantiers({ scope: "actifs" });
         const activeChantierIds = chantiersResult.map((chantier) => chantier.id);
@@ -120,6 +126,7 @@ export default function DashboardPage() {
         setMateriel((materielResult.data ?? []) as MaterielSnapshot[]);
       } catch {
         if (!alive) return;
+        setLoadError(true);
         setChantiers([]);
         setMateriel([]);
         setAlerts([]);
@@ -132,7 +139,7 @@ export default function DashboardPage() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [loadAttempt]);
 
   /** L'etat vit uniquement dans l'URL : pas de seconde source de verite. */
   function updateParams(mutate: (params: URLSearchParams) => void) {
@@ -186,6 +193,17 @@ export default function DashboardPage() {
 
       {loading ? (
         <DashboardSkeleton />
+      ) : loadError ? (
+        <section role="alert" className="flex flex-col items-center gap-3 rounded-card border border-subtle bg-surface px-6 py-14 text-center">
+          <AlertTriangle className="h-6 w-6 text-muted" aria-hidden="true" />
+          <h2 className="bt-section-title text-ink">Impossible de charger le tableau de bord</h2>
+          <p className="bt-secondary max-w-md text-muted">
+            Les chantiers et les alertes ne sont pas disponibles pour le moment. Vérifiez votre connexion puis réessayez.
+          </p>
+          <Button variant="primary" size="md" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+            Réessayer
+          </Button>
+        </section>
       ) : !hasData ? (
         <DashboardEmptyState />
       ) : (
@@ -228,3 +246,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
