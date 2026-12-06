@@ -3,14 +3,24 @@ import type { CrmAppointmentRow, CrmTaskRow } from "../../../../services/crm.ser
 import type { AgendaEvent, AgendaEventKind } from "../types";
 
 function dateKey(value: string | null | undefined) {
-  return value ? value.slice(0, 10) : null;
+  if (!value) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : localDateKey(date);
+}
+
+function localDateKey(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 export function useAgendaData(tasks: CrmTaskRow[], appointments: CrmAppointmentRow[]) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateKey(new Date());
   const weekLimit = new Date();
   weekLimit.setDate(weekLimit.getDate() + 7);
-  const weekLimitKey = weekLimit.toISOString().slice(0, 10);
+  const weekLimitKey = localDateKey(weekLimit);
 
   const events = useMemo<AgendaEvent[]>(() => [
     ...tasks.filter((task) => task.statut !== "annulee").map((task) => {
@@ -66,3 +76,4 @@ export function useAgendaData(tasks: CrmTaskRow[], appointments: CrmAppointmentR
     },
   };
 }
+

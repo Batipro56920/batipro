@@ -10,7 +10,10 @@ const tones = {
 };
 
 function dateKey(date: Date) {
-  return date.toISOString().slice(0, 10);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 function parseDateKey(value: string) {
@@ -73,7 +76,10 @@ export function AgendaCalendar({ events, onSelect, onCreate }: { events: AgendaE
       return Array.from({ length: 7 }, (_, index) => dateKey(addDays(start, index)));
     }
     const start = startOfMonthGrid(anchor);
-    return Array.from({ length: 35 }, (_, index) => dateKey(addDays(start, index)));
+    const lastDay = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0);
+    const firstWeekday = new Date(anchor.getFullYear(), anchor.getMonth(), 1).getDay() || 7;
+    const dayCount = Math.ceil((lastDay.getDate() + firstWeekday - 1) / 7) * 7;
+    return Array.from({ length: dayCount }, (_, index) => dateKey(addDays(start, index)));
   }, [anchor, view]);
 
   const eventsByDay = useMemo(() => {
@@ -163,3 +169,4 @@ export function AgendaCalendar({ events, onSelect, onCreate }: { events: AgendaE
     </section>
   );
 }
+
