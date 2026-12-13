@@ -156,10 +156,14 @@ export default function CrmPage({ section = "dashboard" }: Props) {
 
   const agendaProjectPaths = useMemo(() => {
     const pathForRelation = (relation: { opportunity_id: string | null; prospect_id: string | null; client_id: string | null }) => {
-      const project =
-        (relation.opportunity_id ? projects.find((item) => item.opportunity?.id === relation.opportunity_id) : null) ??
-        (relation.prospect_id ? projects.find((item) => item.prospect?.id === relation.prospect_id) : null) ??
-        (relation.client_id ? projects.find((item) => item.client?.id === relation.client_id) : null);
+      const matches = relation.opportunity_id
+        ? projects.filter((item) => item.opportunity?.id === relation.opportunity_id)
+        : relation.prospect_id
+          ? projects.filter((item) => item.prospect?.id === relation.prospect_id)
+          : relation.client_id
+            ? projects.filter((item) => item.client?.id === relation.client_id)
+            : [];
+      const project = matches.length === 1 ? matches[0] : null;
       return project ? `/projets/${project.id}` : null;
     };
     const taskPaths = new Map<string, string>();
