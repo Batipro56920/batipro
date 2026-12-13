@@ -142,7 +142,11 @@ function startOfToday(): number {
 function daysSince(iso: string | null | undefined, todayTime: number): number {
   const parsed = Date.parse(String(iso ?? ""));
   if (!Number.isFinite(parsed)) return 0;
-  return Math.max(0, Math.floor((todayTime - parsed) / DAY_MS));
+  const today = new Date(todayTime);
+  const created = new Date(parsed);
+  const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const createdDay = Date.UTC(created.getFullYear(), created.getMonth(), created.getDate());
+  return Math.max(0, (todayDay - createdDay) / DAY_MS);
 }
 
 /** Jours restants avant l'echeance (negatif si depassee). */
