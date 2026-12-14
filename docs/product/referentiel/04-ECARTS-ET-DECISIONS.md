@@ -21,6 +21,14 @@ Ce registre commence le 14 décembre 2026 et doit évoluer au fil des PR. Il **n
 - Raul bureau et COCO Direction doivent utiliser les versions actives ; les agents terrain n'accèdent jamais à la documentation confidentielle.
 - L'édition dans Batipro ne pousse pas automatiquement sur GitHub ; la synchronisation avec les agents de développement reste un écart documenté à traiter.
 
+## Décision du 14 décembre 2026 — règles évolutives et périmètre des IA
+
+- Les référentiels encadrent la cohérence générale, mais ne permettent pas aux IA de modifier des fonctionnalités non demandées.
+- Chaque changement distingue le périmètre demandé, les dépendances indispensables et les améliorations facultatives.
+- Une règle devenue inadaptée peut faire l'objet d'une proposition motivée : **elle ne change qu'après validation** du responsable métier.
+- Une fiche « Visuel / Graphique » décrit les principes UX, les schémas et les validations visuelles. Elle est éditable depuis le compte administrateur.
+- Les modifications de fond du référentiel doivent être datées, expliquées et conservées dans l'historique.
+
 ## Nouvelles décisions
 
 Toute décision validée par l'utilisateur doit être ajoutée ici avec :
