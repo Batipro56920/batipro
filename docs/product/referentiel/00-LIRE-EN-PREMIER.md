@@ -28,6 +28,14 @@ Batipro a accumulé des fonctions et des évolutions locales qui ont parfois rom
 - Tout lien vers un module ou un champ doit être vérifié contre le dépôt courant avant toute intervention.
 - **Les agents n'ont pas carte blanche sur la production.** Une PR revue et testée précède toute fusion sur `main`.
 
+## Édition administrateur et versions actives
+
+L'écran **Compte administrateur → Paramètres → Référentiel Batipro** permet de consulter et de modifier les six fiches. Les documents Markdown du dépôt restent des valeurs initiales et la documentation de travail des agents de développement. Dès qu'un chapitre est enregistré dans l'application, **Supabase devient la source de vérité de ce chapitre pour Batipro et les agents de direction autorisés** ; un historique immuable de versions est conservé.
+
+Les modifications effectuées dans Batipro **ne créent pas automatiquement un commit GitHub** : avant une intervention de développement, exporter ou copier les versions actives et les comparer aux fichiers du dépôt, puis réconcilier la documentation dans la PR. Ne pas considérer les fichiers GitHub comme la version approuvée lorsqu'un chapitre comporte une version Supabase.
+
+La table et ses politiques sont décrites dans `supabase/migrations/20261214160000_admin_project_reference_documents.sql` ; l'application nécessite cette migration pour permettre l'enregistrement.
+
 ## Comment maintenir ce référentiel
 
 Toute PR qui modifie un comportement transversal, une table, une formule, une permission ou le parcours d'un module doit modifier les documents pertinents **dans la même PR**. La revue vérifie les régressions et les divergences code/documentation.
