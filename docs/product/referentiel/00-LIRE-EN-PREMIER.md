@@ -16,6 +16,10 @@ Batipro a accumulé des fonctions et des évolutions locales qui ont parfois rom
 
 **Hiérarchie des preuves :** code/version et base réellement déployés > tests vérifiés > décision métier approuvée > documentation descriptive > ancienne proposition ou capture. Si ces sources divergent, **signaler** le conflit : ne pas inventer une cohérence.
 
+## Gouvernance des changements
+
+Le référentiel protège la cohérence du produit, mais **ne donne aucune autorisation autonome de refondre un module hors demande**. Les évolutions de règles doivent être proposées avec comparaison « avant/après », impacts et validation métier. La fiche `03-PROTOCOLE-DE-CHANGEMENT.md` est le mode d'emploi obligatoire ; la fiche `06-VISUEL-GRAPHIQUE.md` couvre les interfaces et graphiques.
+
 ## Règles immédiates
 
 - **Ne pas confondre désignation vendue et tâche technique**.
