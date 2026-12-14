@@ -10,6 +10,14 @@
 | Génération bibliothèque (`generate-task-template`) | `projectContextForBackoffice()` + prompt technique | Données explicitement fournies à la génération | Résultat JSON / brouillon, pas une source de coût |
 | Autres fonctions IA existantes | **À auditer et adapter** selon leur autorisation spécifique | À vérifier | Ne pas présumer d'une couverture exhaustive |
 
+## Versions administrateur et utilisation par les agents
+
+L'écran admin est éditable. `project_reference_documents` conserve le texte actif, `project_reference_document_history` conserve les versions et permet de reprendre une ancienne rédaction comme **nouvelle version**, sans écraser l'historique.
+
+Les points d'entrée autorisés de Raul bureau et COCO Direction chargent les chapitres pertinents de Supabase dans leur contexte. Le Raul terrain garde un contexte réduit. Le générateur de modèles sans contrôle de permission serveur suffisant conserve un contexte technique statique : il ne lit **pas** le texte privé saisi par l'administrateur.
+
+Les agents de développement externes n'accèdent pas encore automatiquement aux révisions Supabase ; utiliser le bouton « Copier les six fiches » pour leur transmettre le contexte actuel et ouvrir une PR de synchronisation des règles approuvées.
+
 ## Source commune
 
 Les fiches de `docs/product/referentiel/` constituent le référentiel maître des objectifs, règles et écarts.
