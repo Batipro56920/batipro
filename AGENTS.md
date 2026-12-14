@@ -2,6 +2,22 @@
 
 Application de production React 19, TypeScript, Vite, Supabase et Vercel. Utiliser le français pour les comptes rendus.
 
+## Référentiel produit obligatoire
+
+Avant tout travail de conception, de correction, de refonte d'écran, de calcul, de base de données ou de droits d'accès, **lire intégralement** :
+
+- `docs/product/referentiel/00-LIRE-EN-PREMIER.md`
+- `docs/product/referentiel/01-VISION-ET-CONTRATS.md`
+- `docs/product/referentiel/02-CARTE-DES-MODULES.md`
+- `docs/product/referentiel/03-PROTOCOLE-DE-CHANGEMENT.md`
+- `docs/product/referentiel/04-ECARTS-ET-DECISIONS.md`
+
+Cet ensemble est visible pour les administrateurs dans **Batipro → Paramètres → Référentiel Batipro**. Il décrit le contexte, mais ne remplace jamais l'inspection du code, des migrations appliquées et des tests réels.
+
+**La règle :** ne pas corriger une demande ponctuelle en créant un deuxième parcours ou une source de données parallèle sans analyser le flux métier et ses dépendances.
+Dans toute PR importante : documenter **but**, **objets et modules impactés**, **état réellement vérifié**, **conséquences sur les modules voisins**, **tests** et **écarts encore ouverts**.
+Si l'architecture ou les règles changent, mettre les fiches du référentiel à jour dans la même PR.
+
 ## Avant toute intervention
 - Lire ce fichier, les Skills concernés, les fichiers touchés et les conventions existantes.
 - Inspecter la branche, le statut Git, les commits récents et le diff. Ne jamais travailler directement sur main.
@@ -34,5 +50,7 @@ Application de production React 19, TypeScript, Vite, Supabase et Vercel. Utilis
 4. npm run build.
 5. Vérification des secrets dans le diff et des migrations si concernées.
 6. Revue indépendante pour toute modification complexe ou sensible.
+7. Vérification des contrats du référentiel et des modules voisins concernés.
+8. Revue métier de l'UX pour toute modification du parcours d'un chantier, avec preuve visuelle avant la mise en production.
 
 Ne pas prétendre avoir exécuté des contrôles si l'environnement ne le permet pas. Signaler les échecs préexistants séparément. Préférer une PR brouillon non fusionnée, et demander approbation avant toute action distante non indispensable.
