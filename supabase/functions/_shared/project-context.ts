@@ -38,3 +38,34 @@ export function projectContextForBackoffice(): string {
 export function projectContextForWorker(): string {
   return WORKER_CONTRACTS;
 }
+
+/**
+ * Returns the administrator's current, versioned reference instead of treating
+ * the GitHub defaults as a second live source. This helper must only be invoked
+ * AFTER the calling Edge Function has authenticated and authorized the caller.
+ * Service credentials are confined to Supabase Edge Functions.
+ */
+export async function projectContextForAuthorizedOffice(): Promise<string> {
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return GENERAL_CONTRACTS;
+  const ids = ["vision", "modules", "gaps", "ai"];
+  try {
+    const endpoint = new URL("/rest/v1/project_reference_documents", url);
+    endpoint.searchParams.set("select", "chapter_id,content");
+    endpoint.searchParams.set("chapter_id", `in.(${ids.join(",")})`);
+    const response = await fetch(endpoint.toString(), {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!response.ok) return GENERAL_CONTRACTS; // Migration not yet deployed.
+    const raw = await response.json() as Array<{chapter_id?: string; content?: string}>;
+    const live = raw
+      .filter((entry) => entry.chapter_id && ids.includes(entry.chapter_id) && typeof entry.content === "string")
+      .sort((a, b) => ids.indexOf(a.chapter_id!) - ids.indexOf(b.chapter_id!))
+      .map((entry) => `Référentiel administrateur — ${entry.chapter_id}:\n${entry.content?.slice(0, 9000)}`)
+      .join("\n\n");
+    return live ? `${GENERAL_CONTRACTS}\n\n${live.slice(0, 30000)}` : GENERAL_CONTRACTS;
+  } catch {
+    return GENERAL_CONTRACTS;
+  }
+}
