@@ -9,6 +9,7 @@ Lire **avant de coder** l'intégralité de :
 4. `docs/product/referentiel/03-PROTOCOLE-DE-CHANGEMENT.md`
 5. `docs/product/referentiel/04-ECARTS-ET-DECISIONS.md`
 6. `docs/product/referentiel/05-AGENTS-ET-ACCES.md`
+7. `docs/product/referentiel/06-VISUEL-GRAPHIQUE.md`
 
 Ensuite, ouvrir les composants, services, migrations, tests **actuels** du flux touché ; ne jamais déduire le comportement réel de la seule documentation.
 
