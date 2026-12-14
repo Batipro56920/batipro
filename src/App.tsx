@@ -5,6 +5,7 @@ import LayoutShell from "./components/LayoutShell";
 import LazyRouteErrorBoundary from "./components/LazyRouteErrorBoundary";
 import RequireAuth from "./components/RequireAuth";
 import RequireCompanyFeature from "./components/RequireCompanyFeature";
+import RequireAdmin from "./components/RequireAdmin";
 
 import AuthPage from "./pages/AuthPage";
 import IntervenantAccessPage from "./pages/IntervenantAccessPage";
@@ -536,9 +537,9 @@ export default function App() {
         <Route
           path="/entreprise/referentiel"
           element={
-            <RequireCompanyFeature profilePermissionKey="entreprise_parametres">
+            <RequireAdmin>
               <RouteSuspense label="Chargement du référentiel Batipro..."><ProjectReferencePage /></RouteSuspense>
-            </RequireCompanyFeature>
+            </RequireAdmin>
           }
         />
         <Route
