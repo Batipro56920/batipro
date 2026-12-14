@@ -9,7 +9,7 @@ Batipro a accumulé des fonctions et des évolutions locales qui ont parfois rom
 ### Ordre de lecture obligatoire pour tout agent
 
 1. `AGENTS.md` et les instructions de la tâche.
-2. **Ce référentiel** : `00-LIRE-EN-PREMIER.md`, `01-VISION-ET-CONTRATS.md`, `02-CARTE-DES-MODULES.md`, `03-PROTOCOLE-DE-CHANGEMENT.md`, `04-ECARTS-ET-DECISIONS.md`, `05-AGENTS-ET-ACCES.md`.
+2. **Ce référentiel** : `00-LIRE-EN-PREMIER.md`, `01-VISION-ET-CONTRATS.md`, `02-CARTE-DES-MODULES.md`, `03-PROTOCOLE-DE-CHANGEMENT.md`, `04-ECARTS-ET-DECISIONS.md`, `05-AGENTS-ET-ACCES.md`, `06-VISUEL-GRAPHIQUE.md`.
 3. Le code courant sur `main` des services et des vues concernés.
 4. Les migrations Supabase et les politiques RLS réellement déployées, si la modification touche aux données.
 5. Les tests existants et la charte UX `docs/charte-ux-batipro.md`.
