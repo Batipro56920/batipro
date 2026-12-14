@@ -2,7 +2,7 @@
 -- Drafts in the GitHub repository are initial defaults only. Once a chapter is saved
 -- here, this version is the live source of truth for the admin interface and office AI.
 create table if not exists public.project_reference_documents (
-  chapter_id text primary key check (chapter_id in ('intro','vision','modules','protocol','gaps','ai')),
+  chapter_id text primary key check (chapter_id in ('intro','vision','modules','protocol','gaps','ai','visual')),
   content text not null check (length(btrim(content)) > 0 and length(content) <= 120000),
   version integer not null default 1 check (version >= 1),
   updated_at timestamptz not null default now(),
