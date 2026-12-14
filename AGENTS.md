@@ -11,6 +11,7 @@ Avant tout travail de conception, de correction, de refonte d'écran, de calcul,
 - `docs/product/referentiel/02-CARTE-DES-MODULES.md`
 - `docs/product/referentiel/03-PROTOCOLE-DE-CHANGEMENT.md`
 - `docs/product/referentiel/04-ECARTS-ET-DECISIONS.md`
+- `docs/product/referentiel/05-AGENTS-ET-ACCES.md`
 
 Cet ensemble est visible pour les administrateurs dans **Batipro → Paramètres → Référentiel Batipro**. Il décrit le contexte, mais ne remplace jamais l'inspection du code, des migrations appliquées et des tests réels.
 
