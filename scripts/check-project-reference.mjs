@@ -36,6 +36,31 @@ for (const name of required) {
   }
 }
 
+// Verify that the central AI entrypoints consume the shared rules. This is a
+// static integration guard, not an authorization or prompt-behaviour test.
+const aiFunctions = [
+  ["supabase/functions/raul-chatbot/index.ts", ["projectContextForBackoffice()", "projectContextForWorker()", "access.scope === \"intervenant\""]],
+  ["supabase/functions/coco-direction-assistant/index.ts", ["projectContextForBackoffice()"]],
+  ["supabase/functions/generate-task-template/index.ts", ["projectContextForBackoffice()"]],
+];
+const sharedPath = "supabase/functions/_shared/project-context.ts";
+if (!existsSync(resolve(root, sharedPath))) {
+  console.error(`Contrats IA partagés absents : ${sharedPath}`);
+  errors++;
+}
+for (const [file, markers] of aiFunctions) {
+  const full = resolve(root, file);
+  if (!existsSync(full)) { console.error(`Fonction IA absente : ${file}`); errors++; continue; }
+  const content = readFileSync(full, "utf8");
+  if (!content.includes("../_shared/project-context.ts")) {
+    console.error(`Fonction IA sans import du contexte : ${file}`);
+    errors++;
+  }
+  for (const marker of markers) {
+    if (!content.includes(marker)) { console.error(`Contexte IA non branché : ${file} (${marker})`); errors++; }
+  }
+}
+
 const agents = readFileSync(resolve(root, "AGENTS.md"), "utf8");
 for (const name of required) {
   if (!agents.includes(name)) {
