@@ -1,6 +1,6 @@
 import { supabase } from "../lib/supabaseClient";
 
-export type ReferenceChapterId = "intro" | "vision" | "modules" | "protocol" | "gaps" | "ai";
+export type ReferenceChapterId = "intro" | "vision" | "modules" | "protocol" | "gaps" | "ai" | "visual";
 export type ReferenceDocumentRow = {
   chapter_id: ReferenceChapterId;
   content: string;
