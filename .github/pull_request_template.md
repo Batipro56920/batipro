@@ -2,6 +2,16 @@
 
 Quelle action doit faire l'utilisateur, et pourquoi ? Lien à la règle métier/documentation dans `docs/product/referentiel/`.
 
+## Périmètre exact demandé
+
+- **Je change (demande explicite)** :
+- **Dépendances indispensables (pourquoi)** :
+- **Je préserve (hors périmètre)** :
+- **Je propose mais ne change PAS (améliorations annexes)** :
+- **Règle existante à reconsidérer ?** Citer l'ancienne règle, proposer la nouvelle et enregistrer l'accord métier avant d'implémenter.
+
+Une règle métier ne peut pas être changée silencieusement pour faciliter la PR.
+
 ## Étude d'impact avant de coder
 
 - Objets métier modifiés :
