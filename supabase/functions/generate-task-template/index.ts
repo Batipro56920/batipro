@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
-import { projectContextForAuthorizedOffice } from "../_shared/project-context.ts";
+import { projectContextForBackoffice } from "../_shared/project-context.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -242,7 +242,7 @@ serve(async (req) => {
     },
     body: JSON.stringify({
       model: Deno.env.get("OPENAI_TASK_TEMPLATE_MODEL") || Deno.env.get("OPENAI_MODEL") || "gpt-4.1-mini",
-      instructions: `${await projectContextForAuthorizedOffice()}\n\n${buildPrompt()}`,
+      instructions: `${projectContextForBackoffice()}\n\n${buildPrompt()}`,
       input: [{
         role: "user",
         content: JSON.stringify(body).slice(0, 60000),
