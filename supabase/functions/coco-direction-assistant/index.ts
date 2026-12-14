@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { projectContextForBackoffice } from "../_shared/project-context.ts";
+import { projectContextForAuthorizedOffice } from "../_shared/project-context.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -367,7 +367,7 @@ async function callOpenAI(input: { instructions: string; payload: unknown; maxOu
     headers: { Authorization: `Bearer ${requireEnv("OPENAI_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: optionalEnv("OPENAI_COCO_DIRECTION_MODEL") || optionalEnv("OPENAI_MODEL") || "gpt-4.1-mini",
-      instructions: `${projectContextForBackoffice()}\n\n${input.instructions}`,
+      instructions: `${await projectContextForAuthorizedOffice()}\n\n${input.instructions}`,
       input: input.payload,
       temperature: 0.2,
       max_output_tokens: input.maxOutputTokens,
