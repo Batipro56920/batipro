@@ -22,6 +22,9 @@ const GENERAL_CONTRACTS = [
   "Les observations terrain permettent de proposer des ratios de bibliothèque, sans modification automatique.",
   "Ne pas introduire des priorités, alertes de retard, validations ou écrans supplémentaires qui ne sont pas demandés.",
   "En cas de divergence, signaler le champ et la source manquante plutôt que supposer.",
+  "Le référentiel évolue : ne pas le modifier silencieusement pour contourner une tâche. Une contradiction demande une proposition de nouvelle règle et une approbation explicite.",
+  "La demande explicite définit le périmètre : ne changer que ce qui est demandé et les dépendances techniques réellement indispensables. Ne pas faire d'améliorations annexes non sollicitées.",
+  "Préserver le visuel, le parcours et les comportements des modules non concernés ; justifier toute exception avant modification.",
 ].join("\n");
 
 const WORKER_CONTRACTS = [
@@ -49,7 +52,9 @@ export async function projectContextForAuthorizedOffice(): Promise<string> {
   const url = Deno.env.get("SUPABASE_URL");
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !key) return GENERAL_CONTRACTS;
-  const ids = ["vision", "modules", "gaps", "ai"];
+  // Put the change protocol and UX contracts first so optional suggestions
+  // cannot accidentally outrank the user's requested scope.
+  const ids = ["protocol", "visual", "vision", "modules", "gaps", "ai"];
   try {
     const endpoint = new URL("/rest/v1/project_reference_documents", url);
     endpoint.searchParams.set("select", "chapter_id,content");
