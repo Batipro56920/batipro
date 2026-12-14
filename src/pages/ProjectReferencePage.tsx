@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { listReferenceDocuments, listReferenceHistory, saveReferenceDocument, type ReferenceDocumentRow, type ReferenceRevisionRow } from "../services/projectReference.service";
 import { BookOpen, Check, ClipboardCopy, ExternalLink, FileText, Search } from "lucide-react";
 import intro from "../../docs/product/referentiel/00-LIRE-EN-PREMIER.md?raw";
 import contracts from "../../docs/product/referentiel/01-VISION-ET-CONTRATS.md?raw";
@@ -99,11 +100,67 @@ export default function ProjectReferencePage() {
   const [chapterId, setChapterId] = useState(CHAPTERS[0].id);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
-  const selected = CHAPTERS.find((chapter) => chapter.id === chapterId) ?? CHAPTERS[0];
-  const visible = CHAPTERS.filter((chapter) =>
+  const [documents, setDocuments] = useState<Record<string, ReferenceDocumentRow>>({});
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [revisions, setRevisions] = useState<ReferenceRevisionRow[]>([]);
+  const [historyOpen, setHistoryOpen] = useState(false);
+
+  async function reload() {
+    setFetchError(null);
+    setLoading(true);
+    try {
+      const rows = await listReferenceDocuments();
+      setDocuments(Object.fromEntries(rows.map((row) => [row.chapter_id, row])));
+    } catch (error) {
+      setFetchError(error instanceof Error ? error.message : "Impossible de charger le référentiel.");
+    } finally { setLoading(false); }
+  }
+  useEffect(() => { void reload(); }, []);
+
+  const chapters = CHAPTERS.map((chapter) => ({
+    ...chapter, text: documents[chapter.id]?.content ?? chapter.text,
+  }));
+  const selected = chapters.find((chapter) => chapter.id === chapterId) ?? chapters[0];
+  const visible = chapters.filter((chapter) =>
     (chapter.title + " " + chapter.description + " " + chapter.text).toLocaleLowerCase("fr")
       .includes(query.trim().toLocaleLowerCase("fr")),
   );
+
+  function selectChapter(id: string) {
+    if (editing && draft !== selected.text && !window.confirm("Abandonner les modifications non enregistrées ?")) return;
+    setChapterId(id); setEditing(false); setSaveMessage(null); setHistoryOpen(false); setRevisions([]); setCopied(false);
+  }
+
+  async function saveChapter() {
+    setSaveMessage(null);
+    setSaving(true);
+    try {
+      const saved = await saveReferenceDocument({
+        chapterId: selected.id as ReferenceDocumentRow["chapter_id"],
+        content: draft,
+        expectedVersion: documents[selected.id]?.version ?? null,
+      });
+      setDocuments((previous) => ({ ...previous, [saved.chapter_id]: saved }));
+      setEditing(false);
+      setSaveMessage(`Version ${saved.version} enregistrée.`);
+      setHistoryOpen(false);
+    } catch (error) {
+      setSaveMessage(error instanceof Error ? error.message : "Échec de l'enregistrement.");
+    } finally { setSaving(false); }
+  }
+
+  async function showHistory() {
+    setHistoryOpen((current) => !current);
+    if (!historyOpen) {
+      try { setRevisions(await listReferenceHistory(selected.id as ReferenceDocumentRow["chapter_id"])); }
+      catch (error) { setSaveMessage(error instanceof Error ? error.message : "Historique indisponible."); }
+    }
+  }
 
   async function copyChapter() {
     await navigator.clipboard.writeText(
@@ -113,7 +170,7 @@ export default function ProjectReferencePage() {
   }
 
   async function copyFullReference() {
-    const all = CHAPTERS.map((chapter) => `# ${chapter.title}\nSource : ${REPO_URL + DOCS_PATH + chapter.file}\n\n${chapter.text}`).join("\n\n---\n\n");
+    const all = chapters.map((chapter) => `# ${chapter.title}\nSource : ${REPO_URL + DOCS_PATH + chapter.file}\n\n${chapter.text}`).join("\n\n---\n\n");
     await navigator.clipboard.writeText(
       "BATIPRO — Référentiel global initial. Le code et les migrations restent à vérifier avant toute modification.\n\n" + all,
     );
@@ -126,12 +183,13 @@ export default function ProjectReferencePage() {
       <h1 className="text-2xl font-semibold text-ink">Référentiel Batipro</h1>
       <p className="max-w-3xl text-sm text-muted">
         Les objectifs métier, les modules, les règles de calcul et les points à vérifier avant qu'une IA modifie le projet.
-        Ces fiches viennent directement des documents versionnés dans GitHub, avec le code.
+        Les versions initiales proviennent de GitHub. Les modifications enregistrées par l'administrateur
+        sont conservées dans Supabase avec un historique, puis deviennent les versions actives.
       </p>
     </header>
     <div className="rounded-xl border border-subtle bg-surface p-3 text-xs text-muted">
-      Référentiel initial non exhaustif : les règles sont documentées, mais chaque agent doit contrôler le code
-      et les données réellement déployés. Ce panneau n'exécute pas de scan autonome du dépôt.
+      Référentiel initial non exhaustif : les IA doivent vérifier le code et les données réelles.
+      Les modifications sont actives dans Batipro après enregistrement et ne réécrivent pas automatiquement les fichiers GitHub.
     </div>
     <div className="grid gap-4 lg:grid-cols-[310px_minmax(0,1fr)]">
       <aside className="space-y-3 rounded-xl border border-subtle bg-surface p-3">
@@ -145,7 +203,7 @@ export default function ProjectReferencePage() {
           <ClipboardCopy size={16}/> Copier les 6 fiches pour une IA
         </button>
         <div className="space-y-1">
-          {visible.map((chapter) => <button key={chapter.id} type="button" onClick={() => { setChapterId(chapter.id); setCopied(false); }}
+          {visible.map((chapter) => <button key={chapter.id} type="button" onClick={() => selectChapter(chapter.id)}
             className={`w-full rounded-lg px-3 py-3 text-left ${selected.id === chapter.id ? "bg-selected text-ink" : "text-ink-secondary hover:bg-interactive"}`}>
             <span className="block font-semibold">{chapter.title}</span>
             <span className="mt-1 block text-xs text-muted">{chapter.description}</span>
@@ -166,7 +224,53 @@ export default function ProjectReferencePage() {
             </a>
           </div>
         </div>
-        <ReferenceArticle text={selected.text} />
+        {fetchError && <p role="alert" className="mb-4 rounded-lg border border-red-200 p-3 text-sm text-red-700">
+          {fetchError} Les textes affichés sont des valeurs initiales intégrées à l'application, non modifiables tant que la connexion échoue.
+        </p>}
+        {loading && <p className="mb-3 text-sm text-muted">Chargement des versions administrateur…</p>}
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          {!editing ? (
+            <button type="button" disabled={loading || !!fetchError}
+              onClick={() => { setDraft(selected.text); setEditing(true); setSaveMessage(null); }}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
+              Modifier ce référentiel
+            </button>
+          ) : <>
+            <button type="button" disabled={saving || !draft.trim() || draft.length > 120000}
+              onClick={() => void saveChapter()}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
+              {saving ? "Enregistrement…" : "Enregistrer"}
+            </button>
+            <button type="button" disabled={saving} onClick={() => { setEditing(false); setSaveMessage(null); }}
+              className="rounded-lg border border-subtle px-4 py-2 text-sm font-medium">Annuler</button>
+          </>}
+          <button type="button" disabled={loading || !!fetchError} onClick={() => void showHistory()}
+            className="rounded-lg border border-subtle px-4 py-2 text-sm font-medium disabled:opacity-50">
+            {historyOpen ? "Masquer l'historique" : "Historique des versions"}
+          </button>
+          <span className="text-xs text-muted">
+            {documents[selected.id] ? `Version ${documents[selected.id].version} · modifiée le ${new Date(documents[selected.id].updated_at).toLocaleString("fr-FR")}` : "Version initiale · GitHub"}
+          </span>
+        </div>
+        {saveMessage && <p role="status" className="mb-4 text-sm text-slate-700">{saveMessage}</p>}
+        {historyOpen && (
+          <section className="mb-5 space-y-2 rounded-xl border border-subtle p-3">
+            <h3 className="font-semibold">Versions enregistrées</h3>
+            {revisions.map((revision) => <div key={revision.id} className="flex items-center justify-between gap-3 border-t border-subtle py-2 text-sm">
+              <span>Version {revision.version} · {new Date(revision.updated_at).toLocaleString("fr-FR")}</span>
+              <button type="button" disabled={editing} onClick={() => { setDraft(revision.content); setEditing(true); setHistoryOpen(false); }}
+                className="text-blue-700 disabled:opacity-50">Reprendre dans un brouillon</button>
+            </div>)}
+            {!revisions.length && <p className="text-sm text-muted">Aucune version enregistrée.</p>}
+          </section>
+        )}
+        {editing ? <div className="space-y-3">
+          <label htmlFor="reference-editor" className="block text-sm font-semibold">Texte Markdown du référentiel</label>
+          <textarea id="reference-editor" rows={22} value={draft} onChange={(event) => setDraft(event.target.value)}
+            className="w-full rounded-xl border border-subtle bg-app p-4 font-mono text-sm leading-6 text-ink outline-blue-500" />
+          <p className="text-xs text-muted">{draft.length.toLocaleString("fr-FR")} / 120 000 caractères. Prévisualisation :</p>
+          <div className="border-t border-subtle pt-4"><ReferenceArticle text={draft}/></div>
+        </div> : <ReferenceArticle text={selected.text} />}
       </section>
     </div>
   </div>;
