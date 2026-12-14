@@ -21,6 +21,10 @@ Ensuite, ouvrir les composants, services, migrations, tests **actuels** du flux 
 - Ce qui doit rester inchangé.
 - Quels tests et scénarios concrets prouvent que le projet ne régresse pas.
 
+## Périmètre et règles évolutives
+
+Une tâche ne donne pas carte blanche : distinguer « demandé », « nécessaire » et « idée facultative ». Implémenter uniquement les deux premières catégories ; les idées facultatives restent dans le compte rendu sans code. Une règle du référentiel peut évoluer, mais seulement après accord explicite de l'administrateur responsable du métier ; une IA ne modifie pas une règle pour légitimer une refonte non demandée. Utiliser le référentiel visuel pour vérifier l'UX et ne pas supprimer des champs ou fonctionnalités adjacents.
+
 ## Livraison
 
 Ne pas créer de second parcours ou de table concurrente pour corriger un formulaire.
