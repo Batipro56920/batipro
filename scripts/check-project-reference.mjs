@@ -41,6 +41,7 @@ for (const name of required) {
 const aiFunctions = [
   ["supabase/functions/raul-chatbot/index.ts", ["projectContextForBackoffice()", "projectContextForWorker()", "access.scope === \"intervenant\""]],
   ["supabase/functions/coco-direction-assistant/index.ts", ["projectContextForBackoffice()"]],
+  ["supabase/functions/assistant-direction-coco/index.ts", ["projectContextForBackoffice()"]],
   ["supabase/functions/generate-task-template/index.ts", ["projectContextForBackoffice()"]],
 ];
 const sharedPath = "supabase/functions/_shared/project-context.ts";
