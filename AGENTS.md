@@ -23,6 +23,10 @@ Cet ensemble est visible pour les administrateurs dans **Batipro → Paramètres
 Dans toute PR importante : documenter **but**, **objets et modules impactés**, **état réellement vérifié**, **conséquences sur les modules voisins**, **tests** et **écarts encore ouverts**.
 Si l'architecture ou les règles changent, mettre les fiches du référentiel à jour dans la même PR.
 
+## Limite de l'autonomie de l'IA
+
+**NE PAS changer ce qui n'est pas demandé.** Distinguer modifications explicitement demandées, dépendances techniques indispensables (minimales et justifiées), et suggestions annexes (**non implémentées**). Les règles de ce référentiel peuvent évoluer : signaler une incohérence, proposer la nouvelle règle et attendre la validation avant de modifier sa portée métier. Ne jamais altérer silencieusement une règle pour faire passer son code. Pour les modifications visuelles, suivre `06-VISUEL-GRAPHIQUE.md` et montrer le comparatif avant/après.
+
 ## Avant toute intervention
 - Lire ce fichier, les Skills concernés, les fichiers touchés et les conventions existantes.
 - Inspecter la branche, le statut Git, les commits récents et le diff. Ne jamais travailler directement sur main.
