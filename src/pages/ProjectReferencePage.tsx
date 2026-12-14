@@ -110,6 +110,14 @@ export default function ProjectReferencePage() {
     setCopied(true);
   }
 
+  async function copyFullReference() {
+    const all = CHAPTERS.map((chapter) => `# ${chapter.title}\nSource : ${REPO_URL + DOCS_PATH + chapter.file}\n\n${chapter.text}`).join("\n\n---\n\n");
+    await navigator.clipboard.writeText(
+      "BATIPRO — Référentiel global initial. Le code et les migrations restent à vérifier avant toute modification.\n\n" + all,
+    );
+    setCopied(true);
+  }
+
   return <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 md:px-6">
     <header className="space-y-2">
       <div className="flex items-center gap-2 text-sm font-medium text-primary-on"><BookOpen size={18} /> Gouvernance du produit</div>
@@ -130,6 +138,10 @@ export default function ProjectReferencePage() {
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Rechercher une règle ou un module"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none" aria-label="Rechercher dans le référentiel" />
         </label>
+        <button type="button" onClick={() => void copyFullReference()}
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-sm font-medium text-primary-contrast">
+          <ClipboardCopy size={16}/> Copier les 5 fiches pour une IA
+        </button>
         <div className="space-y-1">
           {visible.map((chapter) => <button key={chapter.id} type="button" onClick={() => { setChapterId(chapter.id); setCopied(false); }}
             className={`w-full rounded-lg px-3 py-3 text-left ${selected.id === chapter.id ? "bg-selected text-ink" : "text-ink-secondary hover:bg-interactive"}`}>
