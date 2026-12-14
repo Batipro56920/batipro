@@ -11,6 +11,7 @@ const required = [
   "03-PROTOCOLE-DE-CHANGEMENT.md",
   "04-ECARTS-ET-DECISIONS.md",
   "05-AGENTS-ET-ACCES.md",
+  "06-VISUEL-GRAPHIQUE.md",
 ];
 let errors = 0;
 for (const name of required) {
@@ -101,5 +102,5 @@ if (errors) {
   console.error(`Référentiel incohérent : ${errors} erreur(s).`);
   process.exitCode = 1;
 } else {
-  console.log("Référentiel Batipro : six fiches présentes et liens de fichiers vérifiés.");
+  console.log("Référentiel Batipro : sept fiches présentes et liens de fichiers vérifiés.");
 }
