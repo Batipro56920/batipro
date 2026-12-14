@@ -45,6 +45,7 @@ const PersonnelPage = lazy(() => import("./pages/PersonnelPage"));
 const BibliothequeTasksPage = lazy(() => import("./pages/BibliothequeTasksPage"));
 const StatistiquesPage = lazy(() => import("./pages/StatistiquesPage"));
 const MonEntreprisePage = lazy(() => import("./pages/MonEntreprisePage"));
+const ProjectReferencePage = lazy(() => import("./pages/ProjectReferencePage"));
 const TerrainFeedbacksPage = lazy(() => import("./pages/TerrainFeedbacksPage"));
 const FilChantierPage = lazy(() => import("./pages/FilChantierPage"));
 const CommunicationPage = lazy(() => import("./features/communication/CommunicationPage"));
@@ -532,6 +533,14 @@ export default function App() {
         />
         <Route path="/statistiques" element={<StatistiquesRoute />} />
         <Route path="/ressources/statistiques" element={<StatistiquesRoute />} />
+        <Route
+          path="/entreprise/referentiel"
+          element={
+            <RequireCompanyFeature profilePermissionKey="entreprise_parametres">
+              <RouteSuspense label="Chargement du référentiel Batipro..."><ProjectReferencePage /></RouteSuspense>
+            </RequireCompanyFeature>
+          }
+        />
         <Route
           path="/entreprise"
           element={
