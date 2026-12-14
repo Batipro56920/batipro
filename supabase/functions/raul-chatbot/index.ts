@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { projectContextForBackoffice, projectContextForWorker } from "../_shared/project-context.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -249,7 +250,7 @@ serve(async (req) => {
       // fiche illustree partait vers un nom inconnu et revenait en erreur.
       ? optionalEnv("OPENAI_RAUL_VISUAL_MODEL") || "gpt-4.1-mini"
       : optionalEnv("OPENAI_RAUL_MODEL") || optionalEnv("OPENAI_MODEL") || "gpt-4.1-mini",
-    instructions: visualRequest ? `${baseInstructions}\n\n${TECH_SHEET_INSTRUCTIONS}` : baseInstructions,
+    instructions: [baseInstructions, access.scope === "intervenant" ? projectContextForWorker() : projectContextForBackoffice(), ...(visualRequest ? [TECH_SHEET_INSTRUCTIONS] : [])].join("\n\n"),
     input: [...history, { role: "user", content: userContent }],
     max_output_tokens: visualRequest ? 900 : 700,
   };
