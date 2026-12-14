@@ -2,25 +2,21 @@ name: Batipro project reference checks
 
 on:
   pull_request:
-    paths:
-      - "AGENTS.md"
-      - "docs/product/referentiel/**"
-      - "scripts/check-project-reference.mjs"
-      - ".github/workflows/project-reference-checks.yml"
   push:
     branches: [main]
-    paths:
-      - "AGENTS.md"
-      - "docs/product/referentiel/**"
-      - "scripts/check-project-reference.mjs"
 
 jobs:
   verify-reference:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Validate referenced files and agent entrypoint
         run: node scripts/check-project-reference.mjs
+      - name: Verify business changes update the reference
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-project-reference.mjs --check-impact
