@@ -15,6 +15,9 @@ Avant tout travail de conception, de correction, de refonte d'écran, de calcul,
 
 Cet ensemble est visible pour les administrateurs dans **Batipro → Paramètres → Référentiel Batipro**. Il décrit le contexte, mais ne remplace jamais l'inspection du code, des migrations appliquées et des tests réels.
 
+**IMPORTANT — édition depuis Batipro :** après la migration `20261214160000_admin_project_reference_documents.sql`, les chapitres sauvegardés par l'administrateur dans `public.project_reference_documents` sont les versions métier **actives**. Les Markdown de GitHub sont des valeurs de départ, pas nécessairement les dernières décisions. Avant de coder, interroger les versions actives via une connexion Supabase **en lecture seule autorisée**, ou demander un export « Copier les six fiches pour une IA » issu du compte admin. Ne jamais supposer que le dépôt GitHub est à jour lorsqu'il existe une révision administrateur. Ne pas utiliser de clé service_role ni contourner la RLS pour cette lecture.
+
+
 **La règle :** ne pas corriger une demande ponctuelle en créant un deuxième parcours ou une source de données parallèle sans analyser le flux métier et ses dépendances.
 Dans toute PR importante : documenter **but**, **objets et modules impactés**, **état réellement vérifié**, **conséquences sur les modules voisins**, **tests** et **écarts encore ouverts**.
 Si l'architecture ou les règles changent, mettre les fiches du référentiel à jour dans la même PR.
