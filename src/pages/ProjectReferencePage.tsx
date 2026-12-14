@@ -5,6 +5,7 @@ import contracts from "../../docs/product/referentiel/01-VISION-ET-CONTRATS.md?r
 import modules from "../../docs/product/referentiel/02-CARTE-DES-MODULES.md?raw";
 import protocol from "../../docs/product/referentiel/03-PROTOCOLE-DE-CHANGEMENT.md?raw";
 import gaps from "../../docs/product/referentiel/04-ECARTS-ET-DECISIONS.md?raw";
+import ai from "../../docs/product/referentiel/05-AGENTS-ET-ACCES.md?raw";
 
 type ReferenceChapter = {
   id: string;
@@ -20,6 +21,7 @@ const CHAPTERS: ReferenceChapter[] = [
   { id: "modules", title: "Carte des modules", description: "Ce que fait chaque domaine et les fichiers à inspecter", file: "02-CARTE-DES-MODULES.md", text: modules },
   { id: "protocol", title: "Avant de modifier", description: "Analyse d'impact, tests, validation et revue", file: "03-PROTOCOLE-DE-CHANGEMENT.md", text: protocol },
   { id: "gaps", title: "Écarts et décisions", description: "Ce qui reste à vérifier et les décisions prises", file: "04-ECARTS-ET-DECISIONS.md", text: gaps },
+  { id: "ai", title: "Agents IA et accès", description: "Ce que Raul, COCO et les modèles peuvent réellement lire", file: "05-AGENTS-ET-ACCES.md", text: ai },
 ];
 
 const DOCS_PATH = "docs/product/referentiel/";
@@ -140,7 +142,7 @@ export default function ProjectReferencePage() {
         </label>
         <button type="button" onClick={() => void copyFullReference()}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-sm font-medium text-primary-contrast">
-          <ClipboardCopy size={16}/> Copier les 5 fiches pour une IA
+          <ClipboardCopy size={16}/> Copier les 6 fiches pour une IA
         </button>
         <div className="space-y-1">
           {visible.map((chapter) => <button key={chapter.id} type="button" onClick={() => { setChapterId(chapter.id); setCopied(false); }}
