@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -38,6 +39,33 @@ const agents = readFileSync(resolve(root, "AGENTS.md"), "utf8");
 for (const name of required) {
   if (!agents.includes(name)) {
     console.error(`AGENTS.md ne référence pas ${name}`);
+    errors++;
+  }
+}
+
+// On a PR, a changed business workflow must carry its architecture/contract review.
+// This does not claim that a doc update is sufficient; it forces a traceable review.
+if (process.argv.includes("--check-impact") && process.env.GITHUB_BASE_REF) {
+  try {
+    const changed = execFileSync("git", [
+      "diff", "--name-only", `origin/${process.env.GITHUB_BASE_REF}...HEAD`,
+    ], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+    const critical = changed.filter((path) =>
+      /^src\/features\/chantiers\//.test(path) ||
+      /^src\/components\/chantiers\//.test(path) ||
+      /^src\/services\/(?:devis|chantier|task|profileFeaturePermissions|indirectCosts)/.test(path) ||
+      /^src\/pages\/(?:ChantierPage|CentralPlanningPage|IntervenantsPage|RentabilitePage|BibliothequeTasksPage)\.tsx$/.test(path) ||
+      /^supabase\/(?:migrations|functions)\//.test(path),
+    );
+    const changedDocs = changed.filter((path) => path.startsWith(base));
+    if (critical.length && !changedDocs.length) {
+      console.error("La PR modifie des flux métier sans actualiser le référentiel :");
+      critical.forEach((path) => console.error(` - ${path}`));
+      console.error("Ajouter au minimum une décision/impact dans 04-ECARTS-ET-DECISIONS.md.");
+      errors++;
+    }
+  } catch (error) {
+    console.error("Impossible de comparer les fichiers de la PR :", error);
     errors++;
   }
 }
