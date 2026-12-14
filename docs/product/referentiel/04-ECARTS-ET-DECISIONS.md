@@ -14,6 +14,13 @@ Ce registre commence le 14 décembre 2026 et doit évoluer au fil des PR. Il **n
 | UX Préparer / Produire | Une fiche métier unique, compacte, non dupliquée | Structure présente ; validation utilisateur sur écran connecté nécessaire |
 | Agents IA | Comprendre l'ensemble du projet avant de changer une fonction | Ce référentiel est un **premier garde-fou** ; ingestion automatique des sources et contrôles obligatoires à construire |
 
+## Décision du 14 décembre 2026 — édition par compte administrateur
+
+- Le dirigeant peut consulter, éditer et réviser les référentiels depuis son interface administrateur.
+- L'enregistrement utilise une table Supabase protégée par RLS et avec contrôle de version.
+- Raul bureau et COCO Direction doivent utiliser les versions actives ; les agents terrain n'accèdent jamais à la documentation confidentielle.
+- L'édition dans Batipro ne pousse pas automatiquement sur GitHub ; la synchronisation avec les agents de développement reste un écart documenté à traiter.
+
 ## Nouvelles décisions
 
 Toute décision validée par l'utilisateur doit être ajoutée ici avec :
