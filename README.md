@@ -1,73 +1,20 @@
-# React + TypeScript + Vite
+# Batipro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ERP de gestion de chantier, devis, ressources et rentabilité, construit avec React, TypeScript, Supabase et Vercel.
 
-Currently, two official plugins are available:
+## Comprendre le projet avant de le modifier
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Le point d'entrée de toute IA et de tout développeur est **[AGENTS.md](AGENTS.md)**. Il mène au [référentiel produit](docs/product/referentiel/00-LIRE-EN-PREMIER.md) : vision métier, contrats entre objets, carte des modules, protocole de changement et écarts connus.
 
-## React Compiler
+Dans Batipro, l'équipe d'administration retrouve les mêmes fiches dans **Paramètres → Référentiel Batipro**. Ces documents proviennent directement du dépôt GitHub et ne stockent aucune donnée métier locale.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> Le référentiel est un premier inventaire, pas une certification complète. Une IA doit toujours inspecter les fichiers et la base réellement déployés et déclarer les zones non vérifiées.
 
-## Expanding the ESLint configuration
+## Développement
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `npm ci`
+- `npx tsc --noEmit -p tsconfig.app.json`
+- `npm run lint`
+- `npm run build`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Les modifications d'architecture, de calcul, de droits ou de parcours utilisateur exigent une étude d'impact et une mise à jour des documents correspondants.

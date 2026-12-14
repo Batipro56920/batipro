@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { projectContextForAuthorizedOffice } from "../_shared/project-context.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -438,7 +439,7 @@ serve(async (req) => {
     },
     body: JSON.stringify({
       model,
-      instructions: SYSTEM_PROMPT,
+      instructions: `${await projectContextForAuthorizedOffice()}\n\n${SYSTEM_PROMPT}`,
       input: [
         ...history,
         {

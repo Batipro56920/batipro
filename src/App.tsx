@@ -5,6 +5,7 @@ import LayoutShell from "./components/LayoutShell";
 import LazyRouteErrorBoundary from "./components/LazyRouteErrorBoundary";
 import RequireAuth from "./components/RequireAuth";
 import RequireCompanyFeature from "./components/RequireCompanyFeature";
+import RequireAdmin from "./components/RequireAdmin";
 
 import AuthPage from "./pages/AuthPage";
 import IntervenantAccessPage from "./pages/IntervenantAccessPage";
@@ -45,6 +46,7 @@ const PersonnelPage = lazy(() => import("./pages/PersonnelPage"));
 const BibliothequeTasksPage = lazy(() => import("./pages/BibliothequeTasksPage"));
 const StatistiquesPage = lazy(() => import("./pages/StatistiquesPage"));
 const MonEntreprisePage = lazy(() => import("./pages/MonEntreprisePage"));
+const ProjectReferencePage = lazy(() => import("./pages/ProjectReferencePage"));
 const TerrainFeedbacksPage = lazy(() => import("./pages/TerrainFeedbacksPage"));
 const FilChantierPage = lazy(() => import("./pages/FilChantierPage"));
 const CommunicationPage = lazy(() => import("./features/communication/CommunicationPage"));
@@ -532,6 +534,14 @@ export default function App() {
         />
         <Route path="/statistiques" element={<StatistiquesRoute />} />
         <Route path="/ressources/statistiques" element={<StatistiquesRoute />} />
+        <Route
+          path="/entreprise/referentiel"
+          element={
+            <RequireAdmin>
+              <RouteSuspense label="Chargement du référentiel Batipro..."><ProjectReferencePage /></RouteSuspense>
+            </RequireAdmin>
+          }
+        />
         <Route
           path="/entreprise"
           element={

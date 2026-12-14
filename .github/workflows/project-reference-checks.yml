@@ -1,0 +1,47 @@
+name: Batipro project reference checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate referenced files, agent instructions and AI context
+        run: node scripts/check-project-reference.mjs
+      - name: Require impact analysis for critical domain changes
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-project-reference.mjs --check-impact
+
+  compile-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript + Vite production build
+        run: npm run build
+      - name: ESLint touched React/TypeScript source
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          mapfile -t files < <(git diff --name-only --diff-filter=ACMR "origin/${{ github.base_ref }}...HEAD" -- 'src/**/*.ts' 'src/**/*.tsx')
+          if (( ${#files[@]} )); then
+            npx eslint "${files[@]}"
+          else
+            echo "Aucun fichier React/TypeScript modifié."
+          fi
