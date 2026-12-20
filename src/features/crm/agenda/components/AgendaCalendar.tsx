@@ -100,7 +100,10 @@ export function AgendaCalendar({ events, onSelect, onCreate }: { events: AgendaE
     const next = new Date(anchor);
     if (view === "day") next.setDate(next.getDate() + direction);
     if (view === "week") next.setDate(next.getDate() + direction * 7);
-    if (view === "month") next.setMonth(next.getMonth() + direction);
+    if (view === "month") {
+      next.setDate(1);
+      next.setMonth(next.getMonth() + direction);
+    }
     setAnchor(next);
   }
 
@@ -158,9 +161,8 @@ export function AgendaCalendar({ events, onSelect, onCreate }: { events: AgendaE
               ].join(" ")}
             >
               <div className={["mb-2 inline-flex rounded-full px-2 py-1 text-xs font-semibold capitalize", isToday ? "bg-blue-600 text-white" : "text-slate-600"].join(" ")}>{formatDay(day)}</div>
-              <div className="space-y-1.5">
-                {dayEvents.slice(0, view === "month" ? 3 : 8).map((event) => <EventPill key={event.id} event={event} onSelect={onSelect} />)}
-                {dayEvents.length > (view === "month" ? 3 : 8) ? <div className="text-xs font-medium text-slate-500">+{dayEvents.length - (view === "month" ? 3 : 8)} autre(s)</div> : null}
+              <div className="max-h-60 space-y-1.5 overflow-y-auto">
+                {dayEvents.map((event) => <EventPill key={event.id} event={event} onSelect={onSelect} />)}
               </div>
             </div>
           );
