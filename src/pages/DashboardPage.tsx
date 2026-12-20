@@ -205,7 +205,10 @@ export default function DashboardPage() {
           </Button>
         </section>
       ) : !hasData ? (
-        <DashboardEmptyState />
+        <>
+          <DashboardEmptyState />
+          <DashboardBusinessPanel metrics={metrics.businessMetrics} defaultOpen={!isCompact} />
+        </>
       ) : (
         <>
           <DashboardVerdict
