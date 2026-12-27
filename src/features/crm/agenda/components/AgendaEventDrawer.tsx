@@ -10,6 +10,16 @@ function toDateTimeLocal(value: string | null | undefined) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
 
+function formatEventDateTime(value: string | null | undefined) {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat("fr-FR", {
+    dateStyle: "long",
+    timeStyle: "short",
+  }).format(date);
+}
+
 export function AgendaEventDrawer({
   event,
   projectPath,
@@ -40,6 +50,8 @@ export function AgendaEventDrawer({
   if (!event) return null;
 
   const taskClosed = event.source === "task" && event.status === "terminee";
+  const startsAt = formatEventDateTime(event.task?.due_at ?? event.appointment?.starts_at);
+  const endsAt = formatEventDateTime(event.appointment?.ends_at);
 
   function submitReschedule(activeEvent: AgendaEvent) {
     if (!nextDueAt) {
@@ -75,7 +87,9 @@ export function AgendaEventDrawer({
             <span className="px-1 pb-2">Historique</span>
           </div>
           <section className="rounded-2xl border border-slate-200 p-4 text-sm text-slate-600">
-            <div>Statut : {event.status}</div>
+            <div>{event.source === "task" ? "Échéance" : "Début"} : {startsAt ?? "Non renseigné"}</div>
+            {event.source === "appointment" && endsAt ? <div className="mt-2">Fin : {endsAt}</div> : null}
+            <div className="mt-2">Statut : {event.status}</div>
             <div className="mt-2">Priorité : {event.priority ?? "—"}</div>
             <p className="mt-3 leading-6">{event.description ?? "Aucune note renseignée."}</p>
           </section>
@@ -136,3 +150,4 @@ export function AgendaEventDrawer({
     </div>
   );
 }
+
