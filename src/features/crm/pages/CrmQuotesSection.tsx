@@ -81,7 +81,6 @@ export default function CrmQuotesSection({
   });
 
   useEffect(() => {
-    if (!urlQuery) return;
     setFilters((current) => (current.query === urlQuery ? current : { ...current, query: urlQuery }));
   }, [setFilters, urlQuery]);
 
